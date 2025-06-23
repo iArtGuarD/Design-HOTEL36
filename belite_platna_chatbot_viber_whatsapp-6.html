@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Асистент за гости - Белите Платна</title>
+    <style>
+    * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    }
+
+    body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80') no-repeat center center fixed;
+    background-size: cover;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+    .chat-container {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+    width: 100%;
+    max-width: 800px;
+    height: 80vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    }
+
+    .chat-header {
+    background: linear-gradient(45deg, #2193b0, #6dd5ed);
+    color: white;
+    padding: 20px;
+    text-align: center;
+    position: relative;
+    }
+
+    .chat-header h1 {
+    font-size: 1.5em;
+    margin-bottom: 10px;
+    }
+
+    .chat-header p {
+    opacity: 0.9;
+    font-size: 0.9em;
+    }
+
+    .quick-buttons {
+    padding: 15px;
+    background: #f8f9fa;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    }
+
+    .quick-btn {
+    background: linear-gradient(45deg, #667eea, #764ba2);
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.85em;
+    transition: all 0.3s ease;
+    flex: 1;
+    min-width: 120px;
+    text-align: center;
+    }
+
+    .quick-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    }
+
+    .chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+    background: #fafafa;
+    }
+
+    .message {
+    margin-bottom: 15px;
+    display: flex;
+    animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+    }
+
+    .message.user {
+    justify-content: flex-end;
+    }
+
+    .message-content {
+    max-width: 70%;
+    padding: 12px 18px;
+    border-radius: 18px;
+    line-height: 1.4;
+    }
+
+    .message.bot .message-content {
+    background: white;
+    border: 1px solid #e0e0e0;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    .message.user .message-content {
+    background: linear-gradient(45deg, #667eea, #764ba2);
+    color: white;
+    }
+
+    .chat-input {
+    padding: 20px;
+    background: white;
+    border-top: 1px solid #eee;
+    display: flex;
+    gap: 10px;
+    }
+
+    .chat-input input {
+    flex: 1;
+    padding: 12px 18px;
+    border: 1px solid #ddd;
+    border-radius: 25px;
+    outline: none;
+    font-size: 16px;
+    transition: border-color 0.3s ease;
+    }
+
+    .chat-input input:focus {
+    border-color: #667eea;
+    }
+
+    .send-btn {
+    background: linear-gradient(45deg, #667eea, #764ba2);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    }
+
+    .send-btn:hover {
+    transform: scale(1.05);
+    }
+
+    .typing-indicator {
+    display: none;
+    padding: 12px 18px;
+    background: white;
+    border-radius: 18px;
+    border: 1px solid #e0e0e0;
+    margin-bottom: 15px;
+    }
+
+    .typing-dots {
+    display: flex;
+    gap: 4px;
+    }
+
+    .typing-dots span {
+    width: 8px;
+    height: 8px;
+    background: #667eea;
+    border-radius: 50%;
+    animation: typing 1.4s infinite;
+    }
+
+    .typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+    .typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+    @keyframes typing {
+    0%, 60%, 100% { transform: translateY(0); }
+    30% { transform: translateY(-10px); }
+    }
+
+    .contact-info {
+    background: #e3f2fd;
+    padding: 15px;
+    border-radius: 10px;
+    margin: 10px 0;
+    border-left: 4px solid #2193b0;
+    }
+
+    .contact-info h4 {
+    color: #1976d2;
+    margin-bottom: 8px;
+    }
+
+    .emergency {
+    background: #ffebee;
+    border-left-color: #f44336;
+    }
+
+    .emergency h4 {
+    color: #d32f2f;
+    }
+
+    @media (max-width: 600px) {
+    .chat-container {
+    height: 95vh;
+    margin: 10px;
+    }
+    
+    .quick-btn {
+    min-width: 100px;
+    font-size: 0.8em;
+    }
+    
+    .message-content {
+    max-width: 85%;
+    }
+    }
+    </style>
+</head>
+<body>
+    <div class="chat-container">
+    <div class="chat-header">
+    <h1>🏖️ Асистент за гости</h1>
+    <p>Комплекс "Белите Платна" - Поморие</p>
+    </div>
+    
+    <div class="quick-buttons">
+    <button class="quick-btn" onclick="sendQuickMessage('Информация за комплекса')">ℹ️ Информация</button>
+    <button class="quick-btn" onclick="sendQuickMessage('Услуги и удобства')">🏊 Услуги</button>
+    <button class="quick-btn" onclick="sendQuickMessage('Как да стигна до плажа?')">🏖️ Плаж</button>
+    <button class="quick-btn" onclick="sendQuickMessage('Контакти')">📞 Контакти</button>
+    <button class="quick-btn" onclick="sendQuickMessage('Check-in информация')">🔐 Check-in</button>
+    <button class="quick-btn" onclick="sendQuickMessage('Ресторанти наблизо')">🍽️ Ресторанти</button>
+    <button class="quick-btn" onclick="sendQuickMessage('Свържи се')">💬 Свържи се</button>
+    </div>
+
+    <div class="chat-messages" id="chatMessages">
+    <div class="message bot">
+    <div class="message-content">
+    Добре дошли в комплекс "Белите Платна"! 🌊<br><br>
+    Аз съм вашият виртуален асистент и ще ви помогна с всякаква информация за престоя ви. Можете да използвате бързите бутони отгоре или да напишете въпроса си директно.
+    </div>
+    </div>
+    </div>
+
+    <div class="typing-indicator" id="typingIndicator">
+    <div class="typing-dots">
+    <span></span>
+    <span></span>
+    <span></span>
+    </div>
+    </div>
+
+    <div class="chat-input">
+    <input type="text" id="messageInput" placeholder="Напишете вашия въпрос..." onkeypress="handleKeyPress(event)">
+    <button class="send-btn" onclick="sendMessage()">Изпрати</button>
+    </div>
+    </div>
+
+    <script>
+    const responses = {
+    'информация за комплекса': `
+    <strong>🏨 Комплекс "Белите Платна" - Поморие</strong><br><br>
+    📍 <strong>Местоположение:</strong> Първа линия, южен плаж на Поморие<br>
+    🗺️ <strong>Координати:</strong> <a href="https://maps.app.goo.gl/11cgDLsAPpDeMoqW9" target="_blank" rel="noopener noreferrer">виж на картата</a><br>
+    🌊 <strong>Изглед:</strong> Директен изглед към морето<br>
+    🏢 <strong>Тип:</strong> Апартаментен комплекс с модерни удобства<br>
+    🚗 <strong>Достъп:</strong> 10 минути с кола до центъра на Поморие<br>
+    ✈️ <strong>Летище:</strong> Около 20 км от летище Бургас
+    `,
+    'услуги и удобства': `
+    <strong>🏊‍♂️ Услуги и удобства в комплекса:</strong><br><br>
+    🏊 <strong>Басейн:</strong> Частен <br>
+    💪 <strong>Фитнес:</strong> Малък фитнес център<br>
+    🛁 <strong>СПА:</strong> Хидромасаж до басейна<br>
+    📶 <strong>Интернет:</strong> Безплатен Wi-Fi в обществените части<br>
+    🚗 <strong>Паркиране:</strong> Паркиране на място<br>
+    ❄️ <strong>Климатик:</strong> Климатик в хола<br>
+    📺 <strong>ТВ:</strong> Кабелна телевизия<br>
+    🍳 <strong>Кухня:</strong> Оборудван кухненски бокс
+    `,
+    'как да стигна до плажа': `
+    <strong>🏖️ Достъп до плажа:</strong><br><br>
+    📍 Комплексът се намира на <strong>първа линия</strong> - плажът е точно пред сградата!<br><br>
+    🚶‍♂️ <strong>Разстояние:</strong> Директен достъп до плажа (0 минути)<br>
+    🏖️ <strong>Плаж:</strong> Южен плаж на Поморие - тих и спокоен<br>
+    🌅 <strong>Изгрев:</strong> Прекрасни гледки към изгрева<br>
+    🏊‍♀️ <strong>Плуване:</strong> Чисто море, подходящо за цялото семейство
+    `,
+    'контакти': `
+    <div class="contact-info">
+    <h4>📞 Основни контакти</h4>
+    🌐 <strong>Уебсайт:</strong> www.001.bg<br>
+    📱 <strong>Facebook:</strong> Белите Платна, Pomorie<br>
+    📧 <strong>Имейл:</strong> <a href="mailto:more@001.bg?subject=ЛЯТО%202025%20в%20к-с%22Белите%20ПЛАТНА%22%20Поморие">more@001.bg</a><br>
+    📍 <strong>Адрес:</strong> <a href="https://maps.app.goo.gl/11cgDLsAPpDeMoqW9" target="_blank" rel="noopener noreferrer">виж на картата</a>
+    </div>
+    <div class="contact-info emergency">
+    <h4>🚨 Спешни контакти</h4>
+    🚑 <strong>Спешна помощ:</strong> 112<br>
+    🚒 <strong>Пожарна:</strong> 160<br>
+    👮 <strong>Полиция:</strong> 166<br>
+    🏥 <strong>Болница Поморие:</strong> 0596 2 20 55
+    </div>
+    `,
+    'check-in информация': `
+    <strong>🔐 Check-in / Check-out информация:</strong><br><br>
+    ⏰ <strong>Check-in:</strong> 14:00 часа<br>
+    ⏰ <strong>Check-out:</strong> 12:00 часа<br>
+    🗝️ <strong>Ключове:</strong> Получавате при настаняване<br>
+    📋 <strong>Документи:</strong> Необходими лични документи<br>
+    💳 <strong>Депозит:</strong> Може да се изисква гаранция<br><br>
+    ❓ <strong>За ранно настаняване или късно напускане, моля, свържете се с рецепцията предварително.</strong>
+    `,
+    'ресторанти наблизо': `
+    <strong>🍽️ Ресторанти и заведения в Поморие:</strong><br><br>
+    🐟 <strong>Морски специалитети:</strong><br>
+    • Ресторант "Морски бриз" - 5 мин пеша<br>
+    • "Рибарско селище" - традиционна българска кухня<br><br>
+    🍕 <strong>Международна кухня:</strong><br>
+    • Пицария "Везувий" - в центъра на града<br>
+    • Ресторант "La Strada" - италианска кухня<br><br>
+    ☕ <strong>Кафенета и барове:</strong><br>
+    • Beach Bar "Сол и Пясък" - на плажа<br>
+    • Кафе "Морска панорама" - с изглед към морето<br><br>
+    🛒 <strong>Магазини:</strong> Супермаркет "Бизнес" - 10 мин пеша
+    `,
+    'басейн': `
+    <strong>🏊‍♂️ Информация за басейна:</strong><br><br>
+    💧 <strong>Тип:</strong> Открит басейн<br>
+    💰 <strong>Цена:</strong> Безплатно за гостите<br>
+    ⏰ <strong>Работно време:</strong> 09:00 - 17:00 часа<br>
+    👶 <strong>За деца:</strong> Подходящ за цялото семейство<br>
+    🛡️ <strong>Безопасност:</strong> Ползването е на собствена отговорност. Деца - само с предружител за всички водни пространства<br>
+    🏖️ <strong>Шезлонги:</strong> Налични около басейна
+    `,
+    'паркиране': `
+    <strong>🚗 Паркиране:</strong><br><br>
+    💰 <strong>Цена:</strong> Безплатно за гостите<br>
+    📍 <strong>Местоположение:</strong> На територията на комплекса<br>
+    🔐 <strong>Сигурност:</strong> Охраняемо паркиране<br>
+    📋 <strong>Регистрация:</strong> Моля регистрирайте номера на колата при настаняване
+    `,
+    'wi-fi': `
+    <strong>📶 Wi-Fi достъп:</strong><br><br>
+    💰 <strong>Цена:</strong> Безплатен в обществените части<br>
+    📍 <strong>Покритие:</strong> Рецепция, басейн, общи зони<br>
+    🔑 <strong>Парола:</strong> Ще получите при настаняване<br>
+    📱 <strong>Скорост:</strong> Подходяща за основни нужди
+    `,
+    'плаж поморие': `
+    <strong>🏖️ Плажове в района:</strong><br><br>
+    🌊 <strong>Южен плаж:</strong> Директно пред комплекса<br>
+    • Тих и спокоен<br>
+    • Подходящ за семейства<br>
+    • Чист пясък<br><br>
+    🏖️ <strong>Централен плаж:</strong> 15 мин пеша<br>
+    • По-оживен<br>
+    • Повече заведения<br>
+    • Водни спортове<br><br>
+    🚤 <strong>Активности:</strong> Водни скутери, каяци, SUP
+    `,
+    'транспорт': `
+    <strong>🚌 Транспорт и придвижване:</strong><br><br>
+    🚌 <strong>Градски транспорт:</strong><br>
+    • Автобусна спирка - 5 мин пеша<br>
+    • Линии до центъра и летището<br><br>
+    🚕 <strong>Такси:</strong><br>
+    • OK Taxi Поморие: 0596 2 26 26<br>
+    • Taxi City: 0596 2 23 23<br><br>
+    🚗 <strong>Коли под наем:</strong><br>
+    • Hertz - летище Бургас<br>
+    • Sixt - центъра на Поморие
+    `,
+    'времето': `
+    <strong>🌤️ Времето в Поморие:</strong><br><br>
+    📱 За актуална прогноза препоръчвам:<br>
+    • AccuWeather приложението<br>
+    • Sinoptik.bg<br>
+    • БНТ Времето<br>
+    <a href="https://www.meteoblue.com/bg/времето/седмица/Поморие_България_728108" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin:10px 0 10px 0;padding:8px 18px;background:linear-gradient(45deg,#2193b0,#6dd5ed);color:#fff;border-radius:20px;text-decoration:none;font-weight:bold;">Провери тук</a><br><br>
+    🌡️ <strong>Лятно време:</strong> 25-30°C<br>
+    🌊 <strong>Морска вода:</strong> 22-26°C през юли-август<br>
+    ☀️ <strong>Слънчеви дни:</strong> Над 300 на година
+    `,
+    'свържи се': `
+  <strong>💬 Свържете се с нас директно:</strong><br><br>
+  <div style="display: flex; flex-direction: column; gap: 15px;">
+    <a href="viber://chat?number=%2B359888550600" target="_blank" style="display: flex; align-items: center; text-decoration: none; background: #665CAC; color: white; padding: 12px 20px; border-radius: 25px; font-weight: bold;">
+      📱 Viber съобщение (за резервации)
+    </a>
+    <a href="viber://chat?number=%2B359887801049" target="_blank" style="display: flex; align-items: center; text-decoration: none; background: #665CAC; color: white; padding: 12px 20px; border-radius: 25px; font-weight: bold;">
+      📱 Viber съобщение (за настаняване)
+    </a>
+  </div>
+  <br>
+  <em style="display:block; text-align:center;">Моля да ни пишете само в работно време!</em>
+`,
+};
+
+    function addMessage(content, isUser = false) {
+    const messagesContainer = document.getElementById('chatMessages');
+    const messageDiv = document.createElement('div');
+    messageDiv.className = `message ${isUser ? 'user' : 'bot'}`;
+    
+    const messageContent = document.createElement('div');
+    messageContent.className = 'message-content';
+    messageContent.innerHTML = content;
+    
+    messageDiv.appendChild(messageContent);
+    messagesContainer.appendChild(messageDiv);
+    messagesContainer.scrollTop = messagesContainer.scrollHeight;
+    }
+
+    function showTyping() {
+    document.getElementById('typingIndicator').style.display = 'block';
+    const messagesContainer = document.getElementById('chatMessages');
+    messagesContainer.scrollTop = messagesContainer.scrollHeight;
+    }
+
+    function hideTyping() {
+    document.getElementById('typingIndicator').style.display = 'none';
+    }
+
+    function getBotResponse(userMessage) {
+    const message = userMessage.toLowerCase().trim();
+    
+    // Проверка за ключови думи
+    for (const [key, response] of Object.entries(responses)) {
+    if (message.includes(key) || key.includes(message)) {
+    return response;
+    }
+    }
+    
+    // Проверка за други често срещани въпроси
+    if (message.includes('басейн') || message.includes('плуване')) {
+    return responses['басейн'];
+    }
+    
+    if (message.includes('паркиране') || message.includes('кола') || message.includes('паркинг')) {
+    return responses['паркиране'];
+    }
+    
+    if (message.includes('wifi') || message.includes('интернет') || message.includes('wi-fi')) {
+    return responses['wi-fi'];
+    }
+    
+    if (message.includes('плаж') || message.includes('море') || message.includes('плуване')) {
+    return responses['плаж поморие'];
+    }
+    
+    if (message.includes('транспорт') || message.includes('автобус') || message.includes('такси')) {
+    return responses['транспорт'];
+    }
+    
+    if (message.includes('време') || message.includes('прогноза') || message.includes('температура')) {
+    return responses['времето'];
+    }
+    
+    if (message.includes('помощ') || message.includes('help')) {
+    return `
+    <strong>💡 Как мога да ви помогна:</strong><br><br>
+    Използвайте бързите бутони отгоре или попитайте за:<br><br>
+    • Информация за комплекса<br>
+    • Услуги и удобства<br>
+    • Достъп до плажа<br>
+    • Контактна информация<br>
+    • Check-in процедури<br>
+    • Ресторанти наблизо<br>
+    • Транспорт и придвижване<br>
+    • Времето в района
+    `;
+    }
+    
+    // Отговор по подразбиране
+    return `
+    Съжалявам, не разбрах точно въпроса ви. 😅<br><br>
+    Опитайте да използвате бързите бутони отгоре или попитайте за:<br>
+    • Услуги в комплекса<br>
+    • Информация за плажа<br>
+    • Контакти<br>
+    • Ресторанти<br>
+    • Транспорт<br><br>
+    Или напишете "помощ" за повече опции.
+    `;
+    }
+
+    function sendMessage() {
+    const input = document.getElementById('messageInput');
+    const message = input.value.trim();
+    
+    if (message === '') return;
+    
+    addMessage(message, true);
+    input.value = '';
+    
+    showTyping();
+    
+    setTimeout(() => {
+    hideTyping();
+    const response = getBotResponse(message);
+    addMessage(response);
+    }, 1000 + Math.random() * 1000); // Случайно време между 1-2 секунди
+    }
+
+    function sendQuickMessage(message) {
+    addMessage(message, true);
+    
+    showTyping();
+    
+    setTimeout(() => {
+    hideTyping();
+    const response = getBotResponse(message);
+    addMessage(response);
+    }, 800);
+    }
+
+    function handleKeyPress(event) {
+    if (event.key === 'Enter') {
+    sendMessage();
+    }
+    }
+
+    // Фокусиране на полето за въвеждане при зареждане
+    window.addEventListener('load', function() {
+    document.getElementById('messageInput').focus();
+    });
+    </script>
+</body>
+</html>
