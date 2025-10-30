@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Асистент - Дизайн Хотел36 София</title>
+    <style>
+    * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    }
+
+    body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: url('https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1200&q=80') no-repeat center center fixed;
+    background-size: cover;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+    .chat-container {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+    width: 100%;
+    max-width: 800px;
+    height: 85vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    }
+
+    .chat-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 25px;
+    text-align: center;
+    position: relative;
+    }
+
+    .chat-header h1 {
+    font-size: 1.8em;
+    margin-bottom: 8px;
+    font-weight: 600;
+    }
+
+    .chat-header p {
+    opacity: 0.95;
+    font-size: 0.95em;
+    }
+
+    .quick-buttons {
+    padding: 15px;
+    background: #f8f9fa;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    max-height: 120px;
+    overflow-y: auto;
+    }
+
+    .quick-btn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.85em;
+    transition: all 0.3s ease;
+    flex: 1;
+    min-width: 140px;
+    text-align: center;
+    font-weight: 500;
+    }
+
+    .quick-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    }
+
+    .chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+    background: #fafafa;
+    }
+
+    .message {
+    margin-bottom: 15px;
+    display: flex;
+    animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+    }
+
+    .message.user {
+    justify-content: flex-end;
+    }
+
+    .message-content {
+    max-width: 75%;
+    padding: 14px 20px;
+    border-radius: 18px;
+    line-height: 1.5;
+    }
+
+    .message.bot .message-content {
+    background: white;
+    border: 1px solid #e0e0e0;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    .message.user .message-content {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    }
+
+    .chat-input {
+    padding: 20px;
+    background: white;
+    border-top: 1px solid #eee;
+    display: flex;
+    gap: 10px;
+    }
+
+    .chat-input input {
+    flex: 1;
+    padding: 14px 20px;
+    border: 1px solid #ddd;
+    border-radius: 25px;
+    outline: none;
+    font-size: 16px;
+    transition: border-color 0.3s ease;
+    }
+
+    .chat-input input:focus {
+    border-color: #667eea;
+    }
+
+    .send-btn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    padding: 14px 24px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    }
+
+    .send-btn:hover {
+    transform: scale(1.05);
+    }
+
+    .typing-indicator {
+    display: none;
+    padding: 14px 20px;
+    background: white;
+    border-radius: 18px;
+    border: 1px solid #e0e0e0;
+    margin-bottom: 15px;
+    }
+
+    .typing-dots {
+    display: flex;
+    gap: 4px;
+    }
+
+    .typing-dots span {
+    width: 8px;
+    height: 8px;
+    background: #667eea;
+    border-radius: 50%;
+    animation: typing 1.4s infinite;
+    }
+
+    .typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+    .typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+    @keyframes typing {
+    0%, 60%, 100% { transform: translateY(0); }
+    30% { transform: translateY(-10px); }
+    }
+
+    .contact-info {
+    background: #e8eaf6;
+    padding: 15px;
+    border-radius: 10px;
+    margin: 10px 0;
+    border-left: 4px solid #667eea;
+    }
+
+    .contact-info h4 {
+    color: #5e35b1;
+    margin-bottom: 8px;
+    }
+
+    .reservation-form {
+    background: #f3e5f5;
+    padding: 20px;
+    border-radius: 12px;
+    margin: 10px 0;
+    border-left: 4px solid #9c27b0;
+    }
+
+    .reservation-form h4 {
+    color: #7b1fa2;
+    margin-bottom: 15px;
+    font-size: 1.1em;
+    }
+
+    .form-group {
+    margin-bottom: 15px;
+    }
+
+    .form-group label {
+    display: block;
+    margin-bottom: 5px;
+    color: #4a148c;
+    font-weight: 500;
+    font-size: 0.9em;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ce93d8;
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: inherit;
+    transition: border-color 0.3s ease;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+    outline: none;
+    border-color: #9c27b0;
+    }
+
+    .form-group textarea {
+    resize: vertical;
+    min-height: 60px;
+    }
+
+    .submit-btn {
+    background: linear-gradient(135deg, #9c27b0 0%, #7b1fa2 100%);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    width: 100%;
+    font-size: 1em;
+    transition: all 0.3s ease;
+    }
+
+    .submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(156, 39, 176, 0.4);
+    }
+
+    .info-box {
+    background: #fff3e0;
+    padding: 15px;
+    border-radius: 10px;
+    margin: 10px 0;
+    border-left: 4px solid #ff9800;
+    }
+
+    .info-box h4 {
+    color: #e65100;
+    margin-bottom: 8px;
+    }
+
+    @media (max-width: 600px) {
+    .chat-container {
+    height: 95vh;
+    margin: 10px;
+    }
+    
+    .quick-btn {
+    min-width: 120px;
+    font-size: 0.8em;
+    }
+    
+    .message-content {
+    max-width: 85%;
+    }
+
+    .chat-header h1 {
+    font-size: 1.4em;
+    }
+    }
+    </style>
+</head>
+<body>
+    <div class="chat-container">
+    <div class="chat-header">
+    <h1>🏨 AI Асистент</h1>
+    <p>Дизайн Хотел36 - София</p>
+    </div>
+    
+    <div class="quick-buttons">
+    <button class="quick-btn" onclick="sendQuickMessage('Информация за хотела')">ℹ️ За хотела</button>
+    <button class="quick-btn" onclick="sendQuickMessage('Стаи и цени')">🛏️ Стаи</button>
+    <button class="quick-btn" onclick="sendQuickMessage('Резервация')">📅 Резервация</button>
+    <button class="quick-btn" onclick="sendQuickMessage('Услуги')">⭐ Услуги</button>
+    <button class="quick-btn" onclick="sendQuickMessage('Местоположение')">📍 Локация</button>
+    <button class="quick-btn" onclick="sendQuickMessage('Ресторант')">🍽️ Ресторант</button>
+    <button class="quick-btn" onclick="sendQuickMessage('Конферентна зала')">👔 Събития</button>
+    <button class="quick-btn" onclick="sendQuickMessage('Контакти')">📞 Контакти</button>
+    </div>
+
+    <div class="chat-messages" id="chatMessages">
+    <div class="message bot">
+    <div class="message-content">
+    Добре дошли в Дизайн Хотел36 София! 🏨✨<br><br>
+    Аз съм вашият AI асистент и ще ви помогна с информация за хотела, услугите и резервации. Използвайте бързите бутони отгоре или напишете вашия въпрос.
+    </div>
+    </div>
+    </div>
+
+    <div class="typing-indicator" id="typingIndicator">
+    <div class="typing-dots">
+    <span></span>
+    <span></span>
+    <span></span>
+    </div>
+    </div>
+
+    <div class="chat-input">
+    <input type="text" id="messageInput" placeholder="Напишете вашия въпрос..." onkeypress="handleKeyPress(event)">
+    <button class="send-btn" onclick="sendMessage()">Изпрати</button>
+    </div>
+    </div>
+
+    <script>
+    const responses = {
+    'информация за хотела': `
+    <strong>🏨 Дизайн Хотел36 София</strong><br><br>
+    📍 <strong>Местоположение:</strong> В сърцето на София, близо до основните забележителности<br>
+    🏢 <strong>Тип:</strong> Бутиков дизайнерски хотел<br>
+    🛏️ <strong>Стаи:</strong> 36 уникално дизайнерски стаи<br>
+    ⭐ <strong>Категория:</strong> 4-звезден хотел<br>
+    🎨 <strong>Дизайн:</strong> Модерен, минималистичен дизайн с внимание към детайла<br>
+    🌟 <strong>Специално:</strong> Всяка стая има уникален интериор<br><br>
+    Идеален за бизнес и leisure пътувания в центъра на столицата.
+    `,
+    'стаи и цени': `
+    <strong>🛏️ Типове стаи:</strong><br><br>
+    
+    💎 <strong>Стандартна стая:</strong><br>
+    • Площ: 18-22 кв.м.<br>
+    • Двойно легло или две единични<br>
+    • Модерен дизайн<br>
+    • Цена: от 120 лв/нощувка<br><br>
+    
+    ✨ <strong>Делукс стая:</strong><br>
+    • Площ: 25-30 кв.м.<br>
+    • King size легло<br>
+    • Работен кът<br>
+    • Цена: от 160 лв/нощувка<br><br>
+    
+    👑 <strong>Апартамент:</strong><br>
+    • Площ: 35-45 кв.м.<br>
+    • Отделна спалня и дневна<br>
+    • Мини кухня<br>
+    • Цена: от 220 лв/нощувка<br><br>
+    
+    <em>* Цените са ориентировъчни и зависят от сезона</em><br><br>
+    
+    🎯 <strong>Всички стаи включват:</strong><br>
+    • Безплатен Wi-Fi<br>
+    • Климатик<br>
+    • Smart TV<br>
+    • Сейф<br>
+    • Минибар<br>
+    • Луксозни тоалетни принадлежности
+    `,
+    'резервация': `
+    <div class="reservation-form">
+    <h4>📅 Форма за резервация</h4>
+    <form id="bookingForm" onsubmit="submitBooking(event)">
+        <div class="form-group">
+            <label for="guestName">Име и фамилия *</label>
+            <input type="text" id="guestName" name="guestName" required>
+        </div>
+        <div class="form-group">
+            <label for="guestEmail">Имейл *</label>
+            <input type="email" id="guestEmail" name="guestEmail" required>
+        </div>
+        <div class="form-group">
+            <label for="guestPhone">Телефон *</label>
+            <input type="tel" id="guestPhone" name="guestPhone" required>
+        </div>
+        <div class="form-group">
+            <label for="roomType">Тип стая *</label>
+            <select id="roomType" name="roomType" required>
+                <option value="">Изберете...</option>
+                <option value="standard">Стандартна стая</option>
+                <option value="deluxe">Делукс стая</option>
+                <option value="apartment">Апартамент</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="checkIn">Дата на настаняване *</label>
+            <input type="date" id="checkIn" name="checkIn" required>
+        </div>
+        <div class="form-group">
+            <label for="checkOut">Дата на напускане *</label>
+            <input type="date" id="checkOut" name="checkOut" required>
+        </div>
+        <div class="form-group">
+            <label for="guests">Брой гости *</label>
+            <select id="guests" name="guests" required>
+                <option value="1">1 гост</option>
+                <option value="2">2 гости</option>
+                <option value="3">3 гости</option>
+                <option value="4">4 гости</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="specialRequests">Специални изисквания</label>
+            <textarea id="specialRequests" name="specialRequests" placeholder="Допълнителни пожелания или въпроси..."></textarea>
+        </div>
+        <button type="submit" class="submit-btn">📨 Изпрати запитване</button>
+    </form>
+    </div>
+    <br>
+    <div class="info-box">
+    <strong>ℹ️ Важна информация:</strong><br>
+    • Check-in: 14:00 часа<br>
+    • Check-out: 12:00 часа<br>
+    • Анулация без такса до 48 часа преди настаняване<br>
+    • За потвърждение се изисква депозит от 50%
+    </div>
+    `,
+    'услуги': `
+    <strong>⭐ Услуги в Дизайн Хотел36:</strong><br><br>
+    
+    🍳 <strong>Ресторант и бар:</strong><br>
+    • Ресторант с авторска кухня<br>
+    • Коктейл бар<br>
+    • Room service 24/7<br><br>
+    
+    💼 <strong>Бизнес услуги:</strong><br>
+    • Конферентна зала (до 30 човека)<br>
+    • Проектор и AV оборудване<br>
+    • Бизнес център<br>
+    • Безплатен принтер и скенер<br><br>
+    
+    🏋️ <strong>Wellness & Fitness:</strong><br>
+    • Фитнес зала (24/7)<br>
+    • Масажи (по заявка)<br>
+    • Сауна<br><br>
+    
+    🚗 <strong>Други удобства:</strong><br>
+    • Подземен охраняем паркинг<br>
+    • Трансфер до/от летище<br>
+    • Консиерж услуги<br>
+    • Luggage storage<br>
+    • Прането и химическо чистене<br>
+    • Наем на велосипеди
+    `,
+    'местоположение': `
+    <strong>📍 Местоположение и достъп:</strong><br><br>
+    
+    🏛️ <strong>Забележителности наблизо:</strong><br>
+    • Църква "Св. София" - 5 мин пеша<br>
+    • "Александър Невски" - 7 мин пеша<br>
+    • Витоша бул. - 10 мин пеша<br>
+    • НДК - 15 мин пеша<br><br>
+    
+    🚇 <strong>Обществен транспорт:</strong><br>
+    • Метро станция "Софийски университет" - 5 мин<br>
+    • Автобусни спирки наблизо<br><br>
+    
+    ✈️ <strong>Летище София:</strong><br>
+    • 15 км от хотела<br>
+    • Около 20-30 мин с кола<br>
+    • Предлагаме трансфер услуга<br><br>
+    
+    🚗 <strong>Паркиране:</strong><br>
+    • Подземен охраняем паркинг<br>
+    • 20 лв на ден<br>
+    • Зарядни станции за електромобили
+    `,
+    'ресторант': `
+    <strong>🍽️ Ресторант Hotel36:</strong><br><br>
+    
+    👨‍🍳 <strong>Кухня:</strong><br>
+    • Авторска съвременна кухня<br>
+    • Български и международни ястия<br>
+    • Вегетариански и веган опции<br>
+    • Детско меню<br><br>
+    
+    ⏰ <strong>Работно време:</strong><br>
+    • Закуска: 07:00 - 11:00<br>
+    • Обяд: 12:00 - 15:00<br>
+    • Вечеря: 18:00 - 23:00<br>
+    • Бар: до 01:00 часа<br><br>
+    
+    🍷 <strong>Специалитети:</strong><br>
+    • Винена листа с над 50 етикета<br>
+    • Крафт бири<br>
+    • Авторски коктейли<br>
+    • Сезонни менюта<br><br>
+    
+    📞 <strong>Резервации:</strong><br>
+    Препоръчваме резервация за вечеря, особено през уикенда.
+    `,
+    'конферентна зала': `
+    <strong>👔 Конферентна зала и събития:</strong><br><br>
+    
+    🏢 <strong>Конферентна зала "Design":</strong><br>
+    • Капацитет: 20-30 човека<br>
+    • Площ: 45 кв.м.<br>
+    • Естествена светлина<br>
+    • Модерен дизайн<br><br>
+    
+    📽️ <strong>Оборудване:</strong><br>
+    • HD проектор<br>
+    • Екран<br>
+    • Flip chart<br>
+    • Whiteboard<br>
+    • Озвучителна система<br>
+    • Високоскоростен Wi-Fi<br>
+    • Видео конферентна система<br><br>
+    
+    ☕ <strong>Кетъринг:</strong><br>
+    • Coffee breaks<br>
+    • Обедни менюта<br>
+    • Коктейлни събития<br><br>
+    
+    🎉 <strong>Събития:</strong><br>
+    • Бизнес срещи<br>
+    • Семинари<br>
+    • Тиймбилдинг<br>
+    • Частни празници<br><br>
+    
+    💰 <strong>Цени:</strong><br>
+    • Половин ден (4 часа): от 300 лв<br>
+    • Цял ден (8 часа): от 500 лв<br>
+    • Включва оборудване и основно кетъринг
+    `,
+    'контакти': `
+    <div class="contact-info">
+    <h4>📞 Контактна информация</h4>
+    <strong>Дизайн Хотел36 София</strong><br><br>
+    📧 <strong>Имейл:</strong> <a href="mailto:info@designhotel36.bg">info@designhotel36.bg</a><br>
+    📧 <strong>Резервации:</strong> <a href="mailto:booking@designhotel36.bg">booking@designhotel36.bg</a><br>
+    📱 <strong>Телефон:</strong> +359 2 XXX XXXX<br>
+    📱 <strong>Мобилен:</strong> +359 8XX XXX XXX<br>
+    🌐 <strong>Уебсайт:</strong> www.designhotel36.bg<br>
+    📍 <strong>Адрес:</strong> ул. [Адрес], София 1000, България<br><br>
+    
+    <strong>⏰ Рецепция:</strong><br>
+    Работим 24/7 за вашето удобство
+    </div>
+    <br>
+    <div class="contact-info">
+    <h4>💬 Свържете се директно:</h4>
+    <a href="https://wa.me/359XXXXXXXXX" target="_blank" style="display:inline-block;margin:5px 0;padding:10px 20px;background:#25D366;color:white;border-radius:25px;text-decoration:none;font-weight:bold;">
+    📱 WhatsApp
+    </a>
+    <a href="viber://chat?number=%2B359XXXXXXXXX" target="_blank" style="display:inline-block;margin:5px 0 5px 10px;padding:10px 20px;background:#665CAC;color:white;border-radius:25px;text-decoration:none;font-weight:bold;">
+    📱 Viber
+    </a>
+    </div>
+    `,
+    'wifi': `
+    <strong>📶 Wi-Fi Интернет:</strong><br><br>
+    💰 <strong>Цена:</strong> Безплатен за гостите<br>
+    📍 <strong>Покритие:</strong> Цялата сграда<br>
+    🔑 <strong>Парола:</strong> Ще получите при check-in<br>
+    ⚡ <strong>Скорост:</strong> Високоскоростен (100+ Mbps)<br>
+    💼 <strong>Бизнес Wi-Fi:</strong> Отделна мрежа за конферентната зала
+    `,
+    'паркиране': `
+    <strong>🚗 Паркиране:</strong><br><br>
+    🏢 <strong>Подземен паркинг:</strong><br>
+    • Охраняем 24/7<br>
+    • Видеонаблюдение<br>
+    • 20 лв на ден<br>
+    • Резервация препоръчителна<br><br>
+    
+    ⚡ <strong>Зарядни станции:</strong><br>
+    • 2 зарядни станции за електромобили<br>
+    • Type 2 конектори<br>
+    • Допълнителна такса<br><br>
+    
+    🅿️ <strong>Улично паркиране:</strong><br>
+    • Синя зона в района<br>
+    • Платена от 08:00 до 20:00<br>
+    • Безплатна през нощта и уикенда
+    `,
+};
+
+    function addMessage(content, isUser = false) {
+    const messagesContainer = document.getElementById('chatMessages');
+    const messageDiv = document.createElement('div');
+    messageDiv.className = `message ${isUser ? 'user' : 'bot'}`;
+    
+    const messageContent = document.createElement('div');
+    messageContent.className = 'message-content';
+    messageContent.innerHTML = content;
+    
+    messageDiv.appendChild(messageContent);
+    messagesContainer.appendChild(messageDiv);
+    messagesContainer.scrollTop = messagesContainer.scrollHeight;
+    }
+
+    function showTyping() {
+    document.getElementById('typingIndicator').style.display = 'block';
+    const messagesContainer = document.getElementById('chatMessages');
+    messagesContainer.scrollTop = messagesContainer.scrollHeight;
+    }
+
+    function hideTyping() {
+    document.getElementById('typingIndicator').style.display = 'none';
+    }
+
+    function getBotResponse(userMessage) {
+    const message = userMessage.toLowerCase().trim();
+    
+    // Проверка за ключови думи
+    for (const [key, response] of Object.entries(responses)) {
+    if (message.includes(key) || key.includes(message)) {
+    return response;
+    }
+    }
+    
+    // Проверка за резервация и стаи
+    if (message.includes('резерв') || message.includes('запазв') || message.includes('booking') || message.includes('book')) {
+    return responses['резервация'];
+    }
+    
+    if (message.includes('стая') || message.includes('стаи') || message.includes('room') || message.includes('цен')) {
+    return responses['стаи и цени'];
+    }
+    
+    if (message.includes('wifi') || message.includes('интернет') || message.includes('wi-fi')) {
+    return responses['wifi'];
+    }
+    
+    if (message.includes('паркиране') || message.includes('паркинг') || message.includes('кола') || message.includes('parking')) {
+    return responses['паркиране'];
+    }
+    
+    if (message.includes('ресторант') || message.includes('храна') || message.includes('ядене') || message.includes('menu')) {
+    return responses['ресторант'];
+    }
+    
+    if (message.includes('конферент') || message.includes('събитие') || message.includes('meeting') || message.includes('event')) {
+    return responses['конферентна зала'];
+    }
+    
+    if (message.includes('местополож') || message.includes('как да стигна') || message.includes('location') || message.includes('address')) {
+    return responses['местоположение'];
+    }
+    
+    if (message.includes('услуг') || message.includes('удобств') || message.includes('service') || message.includes('facilities')) {
+    return responses['услуги'];
+    }
+    
+    if (message.includes('контакт') || message.includes('телефон') || message.includes('имейл') || message.includes('contact')) {
+    return responses['контакти'];
+    }
+    
+    if (message.includes('помощ') || message.includes('help')) {
+    return `
+    <strong>💡 Как мога да ви помогна:</strong><br><br>
+    Използвайте бързите бутони отгоре или попитайте за:<br><br>
+    • 🏨 Информация за хотела<br>
+    • 🛏️ Стаи и цени<br>
+    • 📅 Резервация на стая<br>
+    • ⭐ Услуги и удобства<br>
+    • 📍 Местоположение и достъп<br>
+    • 🍽️ Ресторант и бар<br>
+    • 👔 Конферентна зала<br>
+    • 📞 Контакти
+    `;
+    }
+    
+    // Отговор по подразбиране
+    return `
+    Съжалявам, не разбрах точно въпроса ви. 😊<br><br>
+    <strong>Ето някои неща, за които мога да ви разкажа:</strong><br>
+    • Резервация на стая 📅<br>
+    • Типове стаи и цени 🛏️<br>
+    • Услуги и удобства ⭐<br>
+    • Ресторант 🍽️<br>
+    • Конферентна зала 👔<br>
+    • Местоположение 📍<br>
+    • Контакти 📞<br><br>
+    Или използвайте бързите бутони отгоре! 👆
+    `;
+    }
+
+    function sendMessage() {
+    const input = document.getElementById('messageInput');
+    const message = input.value.trim();
+    
+    if (message === '') return;
+    
+    addMessage(message, true);
+    input.value = '';
+    
+    showTyping();
+    
+    setTimeout(() => {
+    hideTyping();
+    const response = getBotResponse(message);
+    addMessage(response);
+    }, 1000 + Math.random() * 1000);
+    }
+
+    function sendQuickMessage(message) {
+    addMessage(message, true);
+    
+    showTyping();
+    
+    setTimeout(() => {
+    hideTyping();
+    const response = getBotResponse(message);
+    addMessage(response);
+    }, 800);
+    }
+
+    function handleKeyPress(event) {
+    if (event.key === 'Enter') {
+    sendMessage();
+    }
+    }
+
+    function submitBooking(event) {
+    event.preventDefault();
+    
+    const form = event.target;
+    const formData = new FormData(form);
+    
+    const bookingData = {
+    name: formData.get('guestName'),
+    email: formData.get('guestEmail'),
+    phone: formData.get('guestPhone'),
+    roomType: formData.get('roomType'),
+    checkIn: formData.get('checkIn'),
+    checkOut: formData.get('checkOut'),
+    guests: formData.get('guests'),
+    specialRequests: formData.get('specialRequests')
+    };
+    
+    // Симулация на изпращане
+    const submitBtn = form.querySelector('.submit-btn');
+    submitBtn.textContent = '⏳ Изпраща се...';
+    submitBtn.disabled = true;
+    
+    setTimeout(() => {
+    const roomTypes = {
+    'standard': 'Стандартна стая',
+    'deluxe': 'Делукс стая',
+    'apartment': 'Апартамент'
+    };
+    
+    const confirmationMessage = `
+    <div class="info-box" style="background:#e8f5e9;border-left-color:#4caf50;">
+    <h4 style="color:#2e7d32;">✅ Запитването е изпратено успешно!</h4>
+    <strong>Детайли на резервацията:</strong><br><br>
+    👤 <strong>Гост:</strong> ${bookingData.name}<br>
+    📧 <strong>Имейл:</strong> ${bookingData.email}<br>
+    📱 <strong>Телефон:</strong> ${bookingData.phone}<br>
+    🛏️ <strong>Тип стая:</strong> ${roomTypes[bookingData.roomType]}<br>
+    📅 <strong>Check-in:</strong> ${bookingData.checkIn}<br>
+    📅 <strong>Check-out:</strong> ${bookingData.checkOut}<br>
+    👥 <strong>Гости:</strong> ${bookingData.guests}<br>
+    ${bookingData.specialRequests ? `💬 <strong>Специални изисквания:</strong> ${bookingData.specialRequests}<br>` : ''}
+    <br>
+    <strong>Ще получите потвърждение на имейл в рамките на 24 часа.</strong><br>
+    Екипът ни ще се свърже с вас за финализиране на резервацията.<br><br>
+    Благодарим ви за доверието! 🙏
+    </div>
+    `;
+    
+    addMessage(confirmationMessage);
+    
+    // Reset form
+    form.reset();
+    submitBtn.textContent = '📨 Изпрати запитване';
+    submitBtn.disabled = false;
+    }, 2000);
+    
+    return false;
+    }
+
+    // Set minimum date for check-in to today
+    window.addEventListener('load', function() {
+    document.getElementById('messageInput').focus();
+    
+    const today = new Date().toISOString().split('T')[0];
+    const checkInInput = document.getElementById('checkIn');
+    const checkOutInput = document.getElementById('checkOut');
+    
+    if (checkInInput) {
+    checkInInput.setAttribute('min', today);
+    checkInInput.addEventListener('change', function() {
+    const checkInDate = new Date(this.value);
+    checkInDate.setDate(checkInDate.getDate() + 1);
+    const minCheckOut = checkInDate.toISOString().split('T')[0];
+    checkOutInput.setAttribute('min', minCheckOut);
+    });
+    }
+    });
+    </script>
+</body>
+</html>
